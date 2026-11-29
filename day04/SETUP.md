@@ -9,7 +9,7 @@ The notebook starts the pinned Kafka distribution as a local Java process inside
 ## Startup sequence
 
 1. Run the notebook setup and inspect the Python/Java/package report.
-2. Run its Kafka preparation cell. It downloads the pinned distribution when needed, prepares the local broker and waits for a readiness check.
+2. Run its Kafka preparation cell. It verifies the pinned distribution, bounds the download time, prepares the local broker and checks it through Kafka’s API.
 3. Read the broker readiness result before running the streaming experiment.
 4. Run Lab 05, inspect all four phases, then run Lab 06 and its quality results.
 5. Complete the small student tasks and save the notebook, evidence bundle and handoff.
@@ -25,6 +25,8 @@ If the entire runtime is deleted, its broker/topic state is lost. Restore the en
 Re-running the full streaming cell begins another experiment. It is different from the controlled stop/restart inside that cell. Use the printed workspace and report paths to keep attempts separate.
 
 ## Common startup problems
+
+The notebook reports which phase failed: distribution, storage, launch, or readiness. For your own troubleshooting, see `outputs/_kafka_runtime/startup_diagnostic.json` in the active workspace. Do not upload the runtime folder or its logs to your GitHub project.
 
 | Problem | Next action |
 |---|---|

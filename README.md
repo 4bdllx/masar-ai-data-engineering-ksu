@@ -17,7 +17,7 @@ Build one Mini-Lakehouse across five evenings. You will keep raw data, produce t
 | [4](day04/README.md) | Kafka, quality, observability and governance | 05 + 06 | [20](slides/day04.md) | [Open Day 4](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day04/STUDENT.ipynb) |
 | [5](day05/README.md) | Gold, AI/BI, recovery and final delivery | 07 + 08 | [20](slides/day05.md) | [Open Day 5](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day05/STUDENT.ipynb) |
 
-Each evening runs **17:00–21:00, Asia/Riyadh**: 150 minutes of explanation and demonstrations, one 60-minute lab, and two 15-minute prayer breaks. The instructor adjusts both prayer-break positions for the actual course dates. This gives 20 scheduled hours and 17.5 learning hours. Activities, questions and answers are included in the 20 slides for each day.
+Each evening runs **17:00–21:00, Asia/Riyadh**: 150 minutes of explanation and demonstrations, one 60-minute lab, and two 15-minute prayer breaks. The instructor adjusts both prayer-break positions for the actual course dates. The lab time is a planning allocation, not a student deadline or a completion requirement. This gives 20 scheduled hours and 17.5 learning hours. Activities, questions and answers are included in the 20 slides for each day.
 
 ## What you will build
 

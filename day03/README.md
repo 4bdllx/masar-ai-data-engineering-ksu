@@ -2,7 +2,7 @@
 
 Apply a correction once and keep a trustworthy history.
 
-**Outcomes:** LO4, LO6, LO8 · **20 slides** · **60-minute lab**
+**Outcomes:** LO4, LO6, LO8 · **20 slides** · **Guided Python lab**
 
 [Open in Colab](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day03/STUDENT.ipynb) · [Slides](../slides/day03.md) · [Concepts](CONCEPTS.md) · [Glossary](GLOSSARY.md)
 

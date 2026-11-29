@@ -7,13 +7,13 @@ Keep the first error, the failing cell and your runtime version report. Fix that
 | Unsupported Python or Java | Runtime report and environment instructions | Select the supported Colab runtime and rerun setup before Spark starts |
 | Package/JAR download failure | The first network/download error | Retry the setup after connectivity returns; keep the pinned versions |
 | A stale Spark process or conflicting session | Did you start another Spark session or rerun setup after importing Spark? | Restart the runtime, set up again and restore your last successful archive |
-| Missing Day 1/2/3/4 pointer | Did you restore the complete handoff archive? | Restore your own previous archive, including the referenced data folders |
+| Previous day is missing or incomplete | Does the named archive come from the completed day immediately before this one? | Restore that handoff into a separate workspace; keep the original and any unsaved notes |
 | Only a pointer exists | The folder it names may be missing | Restore the complete state; do not create a pointer manually |
 | 144 Bronze rows | Did the Day 1 redelivery run? | This is expected; compare 72 distinct trip IDs |
 | Silver has more than 75 trips | Business keys, duplicate handling and whether you changed the input | Inspect the scenario report; preserve the fixed data and repair the rule |
 | Day 2 fails after Day 3 | You may be replaying an earlier stage over corrected state | Use the Day 2 archive in a separate clean workspace, or continue forward from Day 3 |
 | dbt cannot see the source relations | You may be running dbt in a different process/catalog | Use the supplied notebook runner in its documented Spark session |
-| Kafka is not ready | Local process log and readiness check | Follow the notebook startup step; do not point Colab to your laptop's localhost |
+| Kafka is not ready | The message reports distribution, storage, launch, or readiness; see `outputs/_kafka_runtime/startup_diagnostic.json` | Check network access and the supported Java runtime, then follow Day 4 setup. Do not upload runtime logs publicly or point Colab to your laptop's localhost |
 | Streaming restart fails after runtime deletion | Kafka topic data disappeared with the VM | Restore the end of Day 3 and start a new Day 4 experiment, with a new checkpoint/source namespace |
 | The 82-row quality candidate fails | Did you reach the deliberate defect scenario? | Confirm seven quarantined records and a fresh passing 75-row candidate |
 | AI future targets are null | Does the fixture observe the target hour? | Keep NULL/UNOBSERVED; do not convert unknown outcomes to zero |

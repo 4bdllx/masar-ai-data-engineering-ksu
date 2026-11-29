@@ -270,13 +270,13 @@
       ]
     },
     {
-      "title": "Your 60-minute lab",
+      "title": "Your guided Python lab",
       "body": [
         "Prepare staging and check types, keys and relationships.",
         "Run base, rerun, late and redelivery scenarios.",
         "Run the real dbt models and inspect their tests."
       ],
-      "notes": "Use 45 minutes for the guided execution and checks,5 minutes for your first answer,5 minutes for discussion and 5 minutes for saving. The notebook includes setup and a small student-authored task. Read the walkthrough and inspect the outputs. This work adds to your existing project rather than starting a new assignment.",
+      "notes": "Work through the execution and checks, write your first answer, discuss the results, and save your work. There is no completion timer. The notebook includes setup and a small student-authored task. Read the walkthrough and inspect the outputs. This work adds to your existing project rather than starting a new assignment.",
       "kind": "lab",
       "number": 17,
       "sources": [

@@ -32,6 +32,6 @@ Labs 03 and 04 each have two teaching parts; they remain single numbered labs. L
 
 ## Your deliverables
 
-Keep your executed daily notebooks, small student-authored code/SQL tasks, eight lab note files, architecture decisions, cost/scan observations, governance decisions, stage reports and final exports. Complete `student/PROJECT_README.md` from the [README template](../templates/PROJECT_README.md) to explain your implementation and results. Link it from your repository's root `README.md`. The notebook creates the templates safely and the daily save includes the `student/` folder.
+Keep your executed daily notebooks, small student-authored Python tasks, eight lab note files, architecture decisions, cost/scan observations, governance decisions, stage reports and final exports. Complete `student/PROJECT_README.md` from the [README template](../templates/PROJECT_README.md) to explain your implementation and results. Link it from your repository's root `README.md`. The notebook creates the templates safely and the daily save includes the `student/` folder.
 
 [Learning-to-evidence map](../docs/ALIGNMENT.md) · [100-point rubric](../assessment/RUBRIC.md) · [Final submission](SUBMISSION.md)

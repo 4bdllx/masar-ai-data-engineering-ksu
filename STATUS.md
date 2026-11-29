@@ -5,8 +5,9 @@ Read the [execution record](docs/VERIFICATION.md) and its
 environment and complete course runs were actually verified.
 
 Your five daily [student notebooks](docs/START_HERE.md) run real PySpark,
-Delta Lake, dbt, Kafka and Great Expectations operations. Saved notebook outputs
-show a recorded run; run the cells yourself and retain your own observed results.
+Delta Lake, dbt, Kafka and Great Expectations operations. Starter notebooks may have no saved outputs. Only an execution record identifying
+the completed run and its host counts as reference evidence. Run the cells yourself
+and retain your own observed results.
 The [fixed expected results](docs/EXPECTED_OUTPUTS.md) explain the business values to
 compare. Timing samples, local paths, run IDs and transaction versions can vary.
 

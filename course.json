@@ -289,7 +289,7 @@
       "answer": "No. Silver stays at 75 because the replay carries the same trip IDs and identical business values. Receipt counts may increase for a new delivery; the business count must not.",
       "deliverables": [
         "Executed Day 2 notebook",
-        "student/day02/LAB03_NOTES.md and your SQL task",
+        "student/day02/LAB03_NOTES.md and your Python reconciliation task",
         "Five Silver scenario checks",
         "Actual dbt report, model/test evidence and documentation",
         "Day 2 GitHub bundle and cumulative handoff archive",

@@ -16,7 +16,11 @@ Initial package, JAR and Kafka downloads need internet access. A fresh runtime m
 
 ## 3. Work locally and keep a recovery copy
 
-Your active data live inside the Colab runtime's local workspace. At the end of each day, the save step creates `outputs/dayNN_handoff.zip`. Save that archive to your course folder on Drive. At the start of a fresh session, restore it using the notebook's restore step before continuing.
+Your active data live inside the Colab runtime's local workspace. At the end of each day, the save step creates `outputs/dayNN_handoff.zip`. Save that archive to your course folder on Drive. At the start of a fresh session, restore it using the notebook's restore step before continuing. The notebook checks
+the preceding day's actual stage reports. When local state is missing or incomplete,
+it validates the preceding day's ZIP and starts a separate workspace without
+overwriting your existing files. If Drive is unavailable, use the Files panel to
+upload the unchanged ZIP to `/content` before rerunning the restore cell.
 
 Do not run live Delta-table writes directly against a mounted Drive folder. Use the local workspace, then copy the completed archive after writes have stopped. The archive preserves Delta data and transaction logs, reports, project pointers and the cumulative dbt evidence needed to continue.
 

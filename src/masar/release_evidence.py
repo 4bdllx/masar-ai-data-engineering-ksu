@@ -37,6 +37,30 @@ def implementation_digest(root: Path) -> str:
     return hashlib.sha256(('\n'.join(lines) + '\n').encode()).hexdigest()
 
 
+def learner_observed_metrics(report: dict) -> dict:
+    """Build the compact public comparison from validated runtime data, not fixtures."""
+    if report['status'] != 'PASSED' or report['independent_course_runs'] != 2:
+        raise ValueError('Two complete runs are required for public observed metrics')
+    a, b = report['results']
+    def metrics(run):
+        if run['status'] != 'PASSED' or [d['day'] for d in run['days']] != list(range(1, 6)):
+            raise ValueError('An observed run must complete all five days')
+        return {f"day{d['day']:02d}": d['metrics'] for d in run['days']}
+    first = metrics(a)
+    if metrics(b) != first:
+        raise ValueError('Observed metrics differ across runs')
+    return {
+        'status': 'OBSERVED_TWO_NATIVE_RUNS',
+        'host': report['host'],
+        'verified_at_utc': report['verified_at_utc'],
+        'source_git_revision': report.get('source_git_revision'),
+        'implementation_sha256': report['implementation_sha256'],
+        'workflow_url': report.get('workflow_url'),
+        'from_attempt': a['attempt'],
+        'days': first,
+    }
+
+
 def _safe_path(root: Path, relative: str) -> Path:
     root = Path(root).resolve()
     if not isinstance(relative, str) or not relative or '\\' in relative:

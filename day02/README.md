@@ -2,7 +2,7 @@
 
 Turn repeated receipts into reliable business records.
 
-**Outcomes:** LO3, LO4, LO8 · **20 slides** · **60-minute lab**
+**Outcomes:** LO3, LO4, LO8 · **20 slides** · **Guided Python lab**
 
 [Open in Colab](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day02/STUDENT.ipynb) · [Slides](../slides/day02.md) · [Concepts](CONCEPTS.md) · [Glossary](GLOSSARY.md)
 
@@ -42,7 +42,7 @@ Use [the five-minute activity and question](PRACTICE.md). The activity and answe
 ## Save your progress
 
 - Executed Day 2 notebook
-- student/day02/LAB03_NOTES.md and your SQL task
+- student/day02/LAB03_NOTES.md and your Python reconciliation task
 - Five Silver scenario checks
 - Actual dbt report, model/test evidence and documentation
 - Day 2 GitHub bundle and cumulative handoff archive

@@ -4,8 +4,10 @@
 
 The [Day 4 student notebook](../../day04/STUDENT.ipynb) starts a real
 **Apache Kafka 4.0.2** broker inside your Colab VM. It downloads the official
-archive, checks its SHA-512 checksum and starts a native KRaft process. Docker
-is not part of the student setup.
+distribution and starts a native KRaft process. On Colab, the helper pulls only
+the SHA-256-pinned distribution layer from the official Apache Kafka image.
+If the registry is unavailable, it uses the Apache archive and verifies the
+pinned SHA-512 checksum. Students do not install, run or sign into Docker.
 
 The broker listens on loopback. The exercise creates a two-partition topic,
 publishes the fixed synthetic events, and uses a Spark checkpoint to resume

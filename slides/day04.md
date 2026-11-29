@@ -273,7 +273,7 @@ Use synthetic data only. In GOVERNANCE.md, separate implemented technical checks
 
 ---
 
-## Slide 17: Your 60-minute lab
+## Slide 17: Your guided Python lab
 
 - Start local Kafka and run the four event phases.
 - Run the GX gate, quarantine and revalidation.
@@ -282,7 +282,7 @@ Use synthetic data only. In GOVERNANCE.md, separate implemented technical checks
 <details>
 <summary>Explanation and references</summary>
 
-Use 45 minutes for the guided execution and checks,5 minutes for your first answer,5 minutes for discussion and 5 minutes for saving. The notebook includes setup and a small student-authored task. Read the walkthrough and inspect the outputs. This work adds to your existing project rather than starting a new assignment.
+Work through the execution and checks, write your first answer, discuss the results, and save your work. There is no completion timer. The notebook includes setup and a small student-authored task. Read the walkthrough and inspect the outputs. This work adds to your existing project rather than starting a new assignment.
 
 [Source 1](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day04/README.md) · [Source 2](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/docs/EXPECTED_OUTPUTS.md)
 
