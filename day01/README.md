@@ -2,7 +2,7 @@
 
 Keep the original data and explain your architecture choice.
 
-**Outcomes:** LO1, LO2, LO8 · **20 slides** · **60-minute lab**
+**Outcomes:** LO1, LO2, LO8 · **20 slides** · **Guided Python lab**
 
 [Open in Colab](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day01/STUDENT.ipynb) · [Slides](../slides/day01.md) · [Concepts](CONCEPTS.md) · [Glossary](GLOSSARY.md)
 

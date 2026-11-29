@@ -10,9 +10,9 @@
 | Isha prayer break | 15 |
 | Total | 240 |
 
-The instructor places both prayer breaks according to the actual dates. Keep the full 60-minute lab; move its position when a prayer time would interrupt it. Scheduled attendance totals 20 hours. Explanation totals 12.5 hours and labs total five hours, giving 17.5 learning hours.
+The instructor places both prayer breaks according to the actual dates. The lab slot is a planning guide, not a timer or a condition for completion. Move the lab around prayer breaks as needed. Scheduled attendance totals 20 hours. Explanation totals 12.5 hours and labs total five hours, giving 17.5 learning hours.
 
-## Your lab hour
+## Suggested lab pacing
 
 | Part | Minutes |
 |---|---:|
@@ -22,10 +22,11 @@ The instructor places both prayer breaks according to the actual dates. Keep the
 | Save the notebook, evidence and handoff | 5 |
 
 Before Day 1, sign in and rehearse one notebook save and one handoff download.
-Before teaching Day 4, rehearse a fresh CPU runtime and time setup, archive restore,
-Kafka startup, the lab and both saves separately. If the 60-minute slot does not fit,
-preload verified dependencies or demonstrate setup during the explanation block. Do
-not replace actual Kafka or quality-gate evidence with expected numbers. Runtime setup is demonstrated before the practical work; actual setup/run/save time must fit the tested delivery plan. The instructor uses the execution timing record to identify any stage that needs preloading or simplification without removing its learning objective.
+Before teaching Day 4, verify setup, archive restore, Kafka, the quality gate and
+both saves on a fresh CPU runtime. If setup is slow, move it to preparation or the
+demonstration block. Timings are optional for planning, not a student requirement
+or a release criterion. Do not replace actual execution evidence with expected
+numbers.
 
 ## Slide structure
 

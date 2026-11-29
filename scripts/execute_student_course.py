@@ -258,7 +258,7 @@ authorship or a project grade. Empty learner reflections remain visibly pending.
 Google Colab is the student execution environment. This record states exactly
 which host ran validation; it does not substitute a local run for a hosted Colab
 trial. Use the [instructor rehearsal checklist](COLAB_REHEARSAL.md) to check the
-selected runtime, timing and interactive saves before the actual course dates.
+selected runtime and interactive saves before the actual course dates.
 
 ## Reproduce
 

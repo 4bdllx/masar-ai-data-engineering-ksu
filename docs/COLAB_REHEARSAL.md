@@ -6,7 +6,7 @@ separate GitHub rehearsal repository. Use only the supplied synthetic dataset.
 
 1. Open Day 1 from the portal, select the documented compatible runtime and run
    setup. Record the source revision actually loaded, runtime label, Python and Java
-   versions, and elapsed setup time. Freeze the cohort source, or pin a cohort tag
+   versions. Freeze the cohort source, or pin a cohort tag
    at launch, and check that it matches the execution record. Merely pinning the
    notebook URL does not pin a default-branch clone.
 2. Run each day's notebook in order. Save the executed notebook with outputs and the
@@ -19,10 +19,9 @@ separate GitHub rehearsal repository. Use only the supplied synthetic dataset.
 4. On Day 4 record distribution setup, broker readiness, the stream/restart, and
    quality-gate results separately. Confirm Day 5 consumes the approved Day 4
    outputs. Check stable values against [the contracts](EXPECTED_OUTPUTS.md).
-5. Time setup, restore, implementation, the discussion and the two saves. Use a
-   novice rehearsal to verify the 60-minute slot. If it does not fit, move setup
-   to preparation or the demonstration block and rehearse again; do not remove
-   practical objectives or either prayer break to make the timings look right.
+5. Confirm that a learner can complete the guided Python tasks, restore and save
+   the project, with no time limit. Timing notes are optional for teaching planning
+   and are not a release or grading criterion.
 6. Before sending learners the link, verify that a signed-out browser can open both
    the expected results and the separately published observed results, which must
    identify the validated revision and execution host.
@@ -30,6 +29,6 @@ separate GitHub rehearsal repository. Use only the supplied synthetic dataset.
    rehearsal submission message and verify the evidence can be inspected. Confirm
    the real cohort's private submission channel and deadline before announcing it.
 
-Keep a separate, dated evidence record (revision, host, elapsed minutes,
+Keep a separate, dated evidence record (revision, host,
 outcomes, and non-sensitive report links). Passing local tests or having matching
 values in the reference JSON does not stand in for this rehearsal.

@@ -6,7 +6,7 @@ Submit the same project you have built over all five days. Your repository shoul
 
 - Your fork contains the five executed daily notebooks in their original `dayNN/STUDENT.ipynb` paths.
 - Your notes include all eight `student/dayNN/LABxx_NOTES.md` files and five `student/dayNN/REFLECTION.md` files with your own daily answers and observed evidence.
-- Your code/SQL changes, architecture decisions, `student/BENCHMARKS.md`, `student/DECISIONS.md` and `student/GOVERNANCE.md` are present.
+- Your Python notebook changes, architecture decisions, `student/BENCHMARKS.md`, `student/DECISIONS.md` and `student/GOVERNANCE.md` are present.
 - Small stage reports and final CSV exports can be inspected without downloading a large runtime cache.
 - Your `student/PROJECT_README.md` explains the business problem, technical architecture, run order, results and limits. Add a prominent link to this file from your repository's root `README.md`. Use [the template](../templates/PROJECT_README.md).
 - Your final handoff archive is retained in Drive. Provide its link privately if the instructor requests it, with access that allows the reviewer to read it.

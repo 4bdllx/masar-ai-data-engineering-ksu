@@ -24,9 +24,9 @@ After restoring the previous day, notebook setup creates the day's note template
 | `student/GOVERNANCE.md` | Your purpose, ownership, lineage, access and retention decisions; introduced on Day 4. |
 | `student/PROJECT_README.md` | Your cumulative project explanation, completed by Day 5. |
 
-Fill your notes as each lab section finishes; reserve the last five minutes for packaging and upload. The save helper includes the entire `student/` folder in both daily packages. Edit these runtime files before packaging so the GitHub upload and Drive continuation contain the same work. Do not replace your first reflection with a copied model answer; retain your attempt and explain any correction.
+Fill your notes as each lab section finishes; leave room for packaging and upload when you are ready to save. The save helper includes the entire `student/` folder in both daily packages. Edit these runtime files before packaging so the GitHub upload and Drive continuation contain the same work. Do not replace your first reflection with a copied model answer; retain your attempt and explain any correction.
 
-## End of each day: the five-minute save
+## End of each day: save your work
 
 ### A. Save the executed notebook
 
@@ -44,7 +44,7 @@ Run the export/save cells in the notebook. Download `outputs/dayNN_github.zip`, 
 
 GitHub accepts up to **100 files per browser upload**. If the extracted bundle has more files, upload it in smaller batches while preserving the directory paths. Upload the current day's new files and your changed notes; previously committed unchanged files do not need another upload. Confirm that every intended new or changed file reached the repository. [GitHub upload limits](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).
 
-The bundle carries your notes, small reports, relevant SQL and stage evidence. The executed notebook is saved separately by step A. Do not place package caches, downloaded JARs, Kafka logs or the live Delta workspace in ordinary Git commits.
+The bundle carries your notes, small reports, supplied model files and stage evidence. The executed notebook is saved separately by step A. Do not place package caches, downloaded JARs, Kafka logs or the live Delta workspace in ordinary Git commits.
 
 ### C. Keep the state needed for tomorrow
 

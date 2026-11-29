@@ -2,7 +2,7 @@
 
 Publish understandable data products and submit your cumulative work.
 
-**Outcomes:** LO6, LO7, LO8 · **20 slides** · **60-minute lab**
+**Outcomes:** LO6, LO7, LO8 · **20 slides** · **Guided Python lab**
 
 [Open in Colab](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day05/STUDENT.ipynb) · [Slides](../slides/day05.md) · [Concepts](CONCEPTS.md) · [Glossary](GLOSSARY.md)
 

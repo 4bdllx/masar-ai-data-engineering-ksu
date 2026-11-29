@@ -1,6 +1,6 @@
 # Start here
 
-You will build one project over five days. Use one repository for all your work and continue in order.
+You will build one project over five days. Use one repository for all your work and continue in order. All student coding is in Python in Colab. The course supplies the SQL models used by dbt and examples for BI; you run and inspect them without having to write SQL.
 
 ## Before your first lab
 
