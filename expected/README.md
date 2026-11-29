@@ -6,7 +6,7 @@ Use **Compare results** in the course portal to compare the JSON locally in your
 browser. Your file is not uploaded. The comparison is a learning check; your
 instructor assesses the complete project using the 100-point rubric.
 
-| Day | Expected business result | Reference contract | Actual executed notebook |
+| Day | Expected business result | Reference contract | Student notebook |
 |---|---|---|---|
 | 1 | 144 trip receipts, 72 unique trips, 6 drivers, 216 GPS events | [Day 1 JSON](day01.json) | [Day 1 notebook](../day01/STUDENT.ipynb) |
 | 2 | 150 receipts, 75 Silver trips, SAR 1,875.60; dbt counts 72 → 72 → 75 → 75 | [Day 2 JSON](day02.json) | [Day 2 notebook](../day02/STUDENT.ipynb) |
@@ -28,7 +28,7 @@ of trying to reproduce another computer's timing or generated identifiers.
 
 ## Inspect the real run
 
-Read the [execution record](../docs/VERIFICATION.md) for the actual validation
+Notebook links above open the student files, not proof of a completed run. Read the [execution record](../docs/VERIFICATION.md) for the actual validation
 host, two-run status, output notebooks and report links. Expected JSON alone
 is a specification. Executed notebook outputs and native reports provide the
 run evidence. Preserve your own executed notebook and evidence every day.

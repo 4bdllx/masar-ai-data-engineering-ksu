@@ -21,7 +21,11 @@ The instructor places both prayer breaks according to the actual dates. Keep the
 | Discuss the model answer and add a correction if needed | 5 |
 | Save the notebook, evidence and handoff | 5 |
 
-Account sign-in and an initial save trial are part of preparation. Runtime setup is demonstrated before the practical work; actual setup/run/save time must fit the tested delivery plan. The instructor uses the execution timing record to identify any stage that needs preloading or simplification without removing its learning objective.
+Before Day 1, sign in and rehearse one notebook save and one handoff download.
+Before teaching Day 4, rehearse a fresh CPU runtime and time setup, archive restore,
+Kafka startup, the lab and both saves separately. If the 60-minute slot does not fit,
+preload verified dependencies or demonstrate setup during the explanation block. Do
+not replace actual Kafka or quality-gate evidence with expected numbers. Runtime setup is demonstrated before the practical work; actual setup/run/save time must fit the tested delivery plan. The instructor uses the execution timing record to identify any stage that needs preloading or simplification without removing its learning objective.
 
 ## Slide structure
 

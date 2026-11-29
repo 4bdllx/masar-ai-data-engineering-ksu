@@ -15,7 +15,7 @@ import stat
 import tempfile
 import zipfile
 from urllib.parse import urlsplit, urlunsplit
-from masar.workspace import DATASET_MANIFEST_SHA256, completed_bronze_workspace, write_json
+from masar.workspace import DATASET_MANIFEST_SHA256, completed_bronze_workspace, digest_file, write_json
 
 MANIFEST = "masar_handoff_manifest.json"
 _SKIP = {"_kafka_runtime", ".ipynb_checkpoints", "__pycache__", ".git", "node_modules"}
@@ -277,6 +277,86 @@ def restore_handoff(root: Path, archive_path: Path, *, expected_day: int) -> dic
     work = completed_bronze_workspace(root)
     return {"status": "RESTORED_WITHOUT_OVERWRITE", "day": expected_day,
             "files_created": len(planned), "workspace": work.relative_to(root).as_posix()}
+
+
+# Day 2 dbt evidence is separate from the main lakehouse workspace.
+_CONTINUATION_STAGES = {
+    1: ('lab01_bronze', 'lab02_scan'),
+    2: ('lab03a_staging', 'lab03b_silver'),
+    3: ('lab04a_transactions', 'lab04b_maintenance'),
+    4: ('lab05_streaming', 'lab06_quality'),
+}
+
+
+def _check_previous_day(root: Path, day: int) -> Path:
+    from masar.native_contracts import read_stage_report
+
+    work = completed_bronze_workspace(root)
+    for completed in range(1, day + 1):
+        for stage in _CONTINUATION_STAGES[completed]:
+            read_stage_report(work, stage)
+    if day >= 2:
+        reports = (root / 'outputs').glob('*/reports/dbt_attempt.json')
+        for report_path in reports:
+            try:
+                report = json.loads(report_path.read_text(encoding='utf-8'))
+                if (report.get('scope') == 'DBT_RUNTIME_ATTEMPT'
+                        and report.get('status') == 'PASSED_DBT_NATIVE'
+                        and report.get('dbt_executed') is True
+                        and report.get('engine_executed') is True
+                        and report.get('dataset_manifest_sha256') == DATASET_MANIFEST_SHA256
+                        and report.get("input_bronze_report_sha256") == digest_file(work / "reports/bronze.json")
+                        and [(row['phase'], row['rows']) for row in report['phases']] ==
+                        [('base', 72), ('rerun', 72), ('late', 75), ('late_replay', 75)]):
+                    return work
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                continue
+        raise ValueError('The successful Day 2 dbt run was not found.')
+    return work
+
+
+def prepare_continuation(root: Path, day: int, *, archive_path: Path | None = None) -> tuple[Path, Path, dict]:
+    """Continue only from a verified prior stage; restore into a clean copy if needed."""
+    _day(day)
+    if day == 1:
+        raise ValueError('Day 1 has no previous stage.')
+    root = Path(root).resolve()
+    previous = day - 1
+    try:
+        work = _check_previous_day(root, previous)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        local_issue = str(exc)
+    else:
+        return root, work, {'status': 'REUSED_VERIFIED_LOCAL_STATE', 'day': previous}
+
+    if archive_path is None or not Path(archive_path).is_file():
+        raise RuntimeError(
+            f'Day {previous} is not complete in this runtime. Save or upload '
+            f'day{previous:02d}_handoff.zip and rerun this cell. No local work changed. '
+            f'Check: {local_issue}')
+
+    # Do not merge old engine artifacts or unsaved notes into a different run.
+    clean = Path(tempfile.mkdtemp(prefix=f'masar-resume-day{day:02d}-', dir=root.parent))
+    try:
+        for name in ('src', 'scripts', 'data', 'config', 'templates', 'day02', 'day05', 'sql', 'infrastructure'):
+            source = root / name
+            if source.is_dir():
+                shutil.copytree(source, clean / name, ignore=shutil.ignore_patterns(
+                    '__pycache__', 'target', 'logs', '.ipynb_checkpoints', 'dbt_packages'))
+        for source in [root / 'course.json', root / 'runtime-target.json', root / '.dockerignore', *root.glob('requirements*.txt')]:
+            if source.is_file():
+                shutil.copy2(source, clean / source.name)
+        result = restore_handoff(clean, archive_path, expected_day=previous)
+        work = _check_previous_day(clean, previous)
+    except Exception as exc:
+        shutil.rmtree(clean)
+        raise RuntimeError(
+            f'The archive did not confirm completion of Day {previous}. Use your last '
+            f'verified save and finish Day {previous} before continuing. No local work changed. '
+            f'Check: {exc}') from exc
+    return clean, work, {**result, 'status': 'RESTORED_IN_SEPARATE_WORKSPACE',
+                         'active_root': str(clean), 'original_root': str(root),
+                         'note': 'The original workspace and any unsaved notes are unchanged.'}
 
 
 def create_github_bundle(root: Path, day: int) -> dict:

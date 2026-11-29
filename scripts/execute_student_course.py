@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import platform
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -22,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from masar.colab import inspect_handoff, restore_handoff
 from masar.native_contracts import read_stage_report
-from masar.release_evidence import implementation_digest
+from masar.kafka_local import stop_kafka
+from masar.release_evidence import implementation_digest, learner_observed_metrics
 from masar.workspace import completed_bronze_workspace, DATASET_MANIFEST_SHA256
 
 STAGES = {
@@ -55,11 +57,31 @@ def observed_host() -> dict:
         'GitHub Actions runner' if github else 'Local Linux compatibility runner')
     workflow = ('https://github.com/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' +
                 os.environ['GITHUB_RUN_ID']) if github else None
-    return {'host': host, 'platform': platform.platform(), 'python': platform.python_version(),
+    source_revision = os.environ.get('GITHUB_SHA') if github else None
+    if not github:
+        status = subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT,
+                                capture_output=True, text=True)
+        if status.returncode == 0 and not status.stdout.strip():
+            source_revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    return {'host': host, 'source_git_revision': source_revision, 'platform': platform.platform(), 'python': platform.python_version(),
             'colab_host_tested': colab, 'workflow_url': workflow}
 
 
 def retain_reports(source: Path, target: Path) -> None:
+    diagnostics = source / 'outputs/_kafka_runtime'
+    startup = diagnostics / 'startup_diagnostic.json'
+    if startup.is_file():
+        dest = target / 'diagnostics' / source.name
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(startup, dest / startup.name)
+    # Retain only a bounded tail in the synthetic native CI run, never broker data.
+    broker = diagnostics / 'broker.log'
+    if broker.is_file():
+        dest = target / 'diagnostics' / source.name
+        dest.mkdir(parents=True, exist_ok=True)
+        with broker.open('rb') as handle:
+            handle.seek(max(0, broker.stat().st_size - 8192))
+            (dest / 'broker_tail.log').write_bytes(handle.read(8192))
     for base, dirs, names in os.walk(source / 'outputs'):
         dirs[:] = [d for d in dirs if d not in {'_delta_log', '_kafka_runtime', '__pycache__'}]
         for name in names:
@@ -168,6 +190,11 @@ def run_course(attempt: int, sandbox: Path, kernel: str, host: dict) -> dict:
         save(target / 'summary.json', result)
         if source:
             retain_reports(source, reports_target)
+            if source.name == 'day04':
+                try:
+                    stop_kafka(source)
+                except Exception as exc:
+                    print(f"Kafka cleanup warning: {type(exc).__name__}: {exc}", file=sys.stderr)
     return result
 
 
@@ -181,9 +208,6 @@ def publish_record(results: list[dict], host: dict) -> None:
     verified = datetime.now(timezone.utc).isoformat()
     for day in STAGES:
         nb = nbformat.read(EVIDENCE / f'notebooks/run_1/day{day:02}.ipynb', as_version=4)
-        nb.metadata['masar'] = {'day': day, 'execution_status': 'PASSED', 'independent_course_runs': 2,
-                                'verified_at_utc': verified, **host}
-        nbformat.write(nb, ROOT / f'day{day:02}/STUDENT.ipynb')
         save(ROOT / f'day{day:02}/verification.json', {'day': day, 'status': 'PASSED',
             'independent_course_runs': 2, 'verified_at_utc': verified,
             'dataset_manifest_sha256': DATASET_MANIFEST_SHA256, 'code_sha256': code_hash(nb),
@@ -192,15 +216,18 @@ def publish_record(results: list[dict], host: dict) -> None:
         'independent_course_runs': 2, 'notebook_executions': 10, 'verified_at_utc': verified,
         'dataset_manifest_sha256': DATASET_MANIFEST_SHA256, 'fresh_kernel_per_day': True,
         'fresh_workspace_restore_per_day': True, 'production_scale_tested': False,
+        'interactive_colab_verified': False,
         'implementation_sha256': digest, 'results': results, **host}
     save(ROOT / 'docs/verification.json', summary)
     save(EVIDENCE / 'summary.json', summary)
+    save(ROOT / 'observed/metrics.json', learner_observed_metrics(summary))
     record = f'''# Actual execution record
 
 The five student notebooks completed in order in **two independent course runs**.
 Every day used a fresh Python kernel. Days 2–5 restored the prior day's checked
 handoff ZIP into a fresh source checkout after the previous directory was removed.
-The student notebooks contain the real outputs from the first complete run.
+Student notebooks stay clean. The observed results below were exported from the
+first completed run and checked against the second.
 
 | Verification | Observed result |
 |---|---|
@@ -210,11 +237,13 @@ The student notebooks contain the real outputs from the first complete run.
 | Actual engines | PySpark 3.5.8, Delta 3.3.3, dbt-core 1.9.8 / dbt-spark 1.9.1, Kafka 4.0.2, GX 1.7.0 |
 | Runtime Java | 17 |
 | Google Colab host executed | {host['colab_host_tested']} |
+| Interactive Colab, Drive and GitHub save rehearsal | Not verified by this runner |
 | Production-scale deployment tested | False |
 | Record time (UTC) | {verified} |
 
 ## Inspect the evidence
 
+- [Observed metrics for all five days](../observed/metrics.json)
 - [Machine-readable verification](verification.json)
 - [First run notebooks](../evidence/student-course/notebooks/run_1/)
 - [Second run notebooks](../evidence/student-course/notebooks/run_2/)
@@ -228,7 +257,8 @@ authorship or a project grade. Empty learner reflections remain visibly pending.
 
 Google Colab is the student execution environment. This record states exactly
 which host ran validation; it does not substitute a local run for a hosted Colab
-trial. The organizer checks the selected runtime before the actual course dates.
+trial. Use the [instructor rehearsal checklist](COLAB_REHEARSAL.md) to check the
+selected runtime, timing and interactive saves before the actual course dates.
 
 ## Reproduce
 

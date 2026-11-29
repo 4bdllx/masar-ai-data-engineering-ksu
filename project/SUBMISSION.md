@@ -14,7 +14,11 @@ Submit the same project you have built over all five days. Your repository shoul
 
 ## 2. Identify the exact version
 
-Complete [the submission metadata template](../templates/submission.json) with your repository URL, submitted branch and final commit SHA. Use your chosen public display name in public metadata. Any student number or private identity confirmation belongs in the organizer's private submission channel.
+Commit and push all project files first. Copy the full SHA of that final commit into
+your private submission. If the instructor requests [the metadata JSON](../templates/submission.json),
+attach a filled copy to the same private message; do not commit the filled copy back
+into the version whose SHA it identifies. Any private identifier belongs only in
+the organizer’s private submission channel.
 
 Open the repository URL while signed out or in a private window if it is intended to be public. Check the submitted branch and notebook outputs. If your repository is private, verify reviewer access through the organizer's process before the deadline.
 

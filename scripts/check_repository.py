@@ -16,7 +16,7 @@ import nbformat
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from masar.native_contracts import STAGES, validate_stage_result
-from masar.release_evidence import _safe_path, implementation_digest
+from masar.release_evidence import _safe_path, implementation_digest, learner_observed_metrics
 from masar.workspace import DATASET_MANIFEST_SHA256, completed_bronze_workspace, digest_file
 
 NOTEBOOKS = [f'day{day:02}/STUDENT.ipynb' for day in range(1, 6)]
@@ -294,6 +294,9 @@ def _course_execution_issues(root, cfg):
         raise ValueError('The actual execution host must be stated explicitly')
     if report['colab_host_tested'] and report['host'] != 'Google Colab hosted runtime':
         raise ValueError('A hosted Colab claim requires the Colab execution host')
+    revision = report.get('source_git_revision')
+    if report.get('workflow_url') and (not isinstance(revision, str) or not re.fullmatch(r'[0-9a-f]{40}', revision)):
+        raise ValueError('GitHub Actions evidence must identify the validated source revision')
     if _object(_safe_path(root, 'evidence/student-course/summary.json')) != report:
         raise ValueError('Published verification differs from the retained course summary')
     results = report.get('results')
@@ -343,9 +346,12 @@ def _course_execution_issues(root, cfg):
     for name in ('bronze_counts', 'base_aggregate', 'dbt_phases', 'serving_checks'):
         if results[0].get(name) != results[1].get(name):
             raise ValueError('Independent native business results differ: ' + name)
+    if _object(_safe_path(root, 'observed/metrics.json')) != learner_observed_metrics(report):
+        raise ValueError('Public observed metrics differ from retained native results')
     for day in range(1, 6):
-        notebook, cells = _executed_notebook(_safe_path(root, NOTEBOOKS[day - 1]))
-        _, recorded_cells = _executed_notebook(root / f'evidence/student-course/notebooks/run_1/day{day:02}.ipynb')
+        notebook = nbformat.read(_safe_path(root, NOTEBOOKS[day - 1]), as_version=4)
+        if any(c.execution_count is not None or c.outputs for c in notebook.cells if c.cell_type == 'code'):
+            raise ValueError(f'Day {day}: starter notebooks must not contain reference execution output')
         record = _object(_safe_path(root, f'day{day:02}/verification.json'))
         if (record.get('day') != day or record.get('status') != 'PASSED'
                 or record.get('independent_course_runs') != 2
@@ -355,8 +361,6 @@ def _course_execution_issues(root, cfg):
                 or record.get('host') != report['host']
                 or record.get('colab_host_tested') is not report['colab_host_tested']):
             raise ValueError(f'Day {day}: incomplete or inconsistent daily verification')
-        if [(c.execution_count, c.outputs) for c in cells] != [(c.execution_count, c.outputs) for c in recorded_cells]:
-            raise ValueError(f'Day {day}: student-facing outputs differ from the retained first run')
     return []
 
 
