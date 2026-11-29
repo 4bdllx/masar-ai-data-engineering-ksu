@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -16,7 +17,9 @@ import subprocess
 import tarfile
 import tempfile
 import time
+from urllib.error import URLError
 
+from masar import kafka_oci
 from masar.workspace import write_json
 
 VERSION = "4.0.2"
@@ -84,13 +87,31 @@ def _download_distribution(cache: Path) -> Path:
         return home
     home = cache / DISTRIBUTION
     if home.exists():
-        if (_expected_distribution(home) and (home / ".masar-sha512").is_file()
-                and (home / ".masar-sha512").read_text().strip() == ARCHIVE_SHA512):
+        pins = {".masar-sha512": ARCHIVE_SHA512, kafka_oci.MARKER: kafka_oci.LAYER_SHA256}
+        if _expected_distribution(home) and any(
+            (home / marker).is_file() and (home / marker).read_text().strip() == expected
+            for marker, expected in pins.items()
+        ):
             return home
         raise ValueError("Kafka cache is incomplete or unverified. Restart in a clean runtime.")
     cache.mkdir(parents=True, exist_ok=True)
     archive = cache / f"{DISTRIBUTION}.tgz"
-    if not archive.is_file() or _file_sha512(archive) != ARCHIVE_SHA512:
+    archive_good = archive.is_file() and _file_sha512(archive) == ARCHIVE_SHA512
+    registry_failure = None
+    if not archive_good and platform.system() == "Linux" and platform.machine() == "x86_64":
+        with tempfile.TemporaryDirectory(prefix="kafka-registry-", dir=cache) as staging:
+            try:
+                extracted = kafka_oci.unpack_pinned_distribution(Path(staging))
+            except (URLError, TimeoutError, ConnectionError) as exc:
+                # The official archive is an independent transport, not an unverified mirror.
+                registry_failure = str(getattr(exc, "code", type(exc).__name__))
+            else:
+                if not _expected_distribution(extracted):
+                    raise ValueError("Kafka registry layer does not contain the pinned broker")
+                (extracted / kafka_oci.MARKER).write_text(kafka_oci.LAYER_SHA256 + "\n")
+                extracted.rename(home)
+                return home
+    if not archive_good:
         with tempfile.NamedTemporaryFile(dir=cache, suffix=".part", delete=False) as handle:
             temporary = Path(handle.name)
         try:
@@ -102,7 +123,8 @@ def _download_distribution(cache: Path) -> Path:
                 "--output", str(temporary), ARCHIVE_URL],
                 capture_output=True, text=True, timeout=220)
             if proc.returncode != 0:
-                raise RuntimeError(f"Kafka download failed ({temporary.stat().st_size} bytes): "
+                registry_note = f"Registry unavailable ({registry_failure}); " if registry_failure else ""
+                raise RuntimeError(registry_note + f"Kafka download failed ({temporary.stat().st_size} bytes): "
                                    + proc.stderr[-1000:].strip())
             if temporary.stat().st_size != ARCHIVE_BYTES or _file_sha512(temporary) != ARCHIVE_SHA512:
                 raise ValueError("Kafka download size or SHA-512 mismatch")
