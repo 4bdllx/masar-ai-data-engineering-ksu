@@ -19,6 +19,11 @@ class RepositoryTests(unittest.TestCase):
         shutil.copytree(ROOT,self.root,ignore=shutil.ignore_patterns(
             '.git','outputs','evidence','__pycache__','.venv','node_modules','dist',
             '.runtime','.pytest_cache','metastore_db','derby.log','target','logs','dbt_packages'))
+        # Generated release notes link to the retained notebooks and reports.
+        # Preserve the same targets in the copy after those artifacts ship on main.
+        evidence = ROOT/'evidence'/'student-course'
+        if evidence.is_dir():
+            shutil.copytree(evidence, self.root/'evidence'/'student-course')
     def tearDown(self):
         self.temp.cleanup()
     def mutate_config(self,name,value):
