@@ -14,4 +14,4 @@ Lab 01 Bronze verification showed 144 trip receipts and 72 unique trip IDs acros
 
 ## What I corrected after discussion
 
-[Add a correction if needed, keeping your first answer.]
+No correction was needed.
