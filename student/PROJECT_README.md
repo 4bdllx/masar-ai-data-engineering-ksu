@@ -1,0 +1,51 @@
+# Masar — Modern Data Engineering for AI Systems
+
+**Student:** Shatha Bin Mana
+
+**Course:** Modern Data Engineering for AI Systems
+(SDA-DSC-214)
+
+**Course materials:** Meaad Al-Marri
+
+## Project objective
+Build a reliable data engineering pipeline for
+transportation data using the Bronze, Silver,
+and Gold architecture to support analytics
+and AI-ready data products.
+
+## Architecture
+Source data → Bronze → Silver → Gold → BI and AI
+
+## Day 01 — Completed
+- Inspected source data and relationships.
+- Selected the correct business key.
+- Preserved raw deliveries using Spark and Delta Lake.
+- Verified 144 raw receipts and 72 unique trips.
+- Compared hypothetical compute costs.
+- Benchmarked CSV and Delta storage reads.
+
+## Observed results
+- Unique trips: 72
+- Drivers: 6
+- GPS events: 216
+- Bronze trip receipts: 144
+- Total fare: 1794.60 SAR
+- Hypothetical cost reduction: 87.33%
+
+## Evidence
+- [Lab 01](day01/LAB01_NOTES.md)
+- [Lab 02](day01/LAB02_NOTES.md)
+- [Daily reflection](day01/REFLECTION.md)
+- [Benchmarks](BENCHMARKS.md)
+- [Decisions](DECISIONS.md)
+
+## Project progress
+Day 01 is complete. Days 02–05 are pending.
+
+## Acknowledgments
+Developed using course materials by Meaad Al-Marri
+as part of SDAIA Academy training.
+
+https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu
+
+#SDAIAAcademy

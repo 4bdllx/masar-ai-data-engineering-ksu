@@ -1,0 +1,33 @@
+# Benchmark evidence
+
+**Status: Day 01 documented**
+
+## Measurement contract
+- Environment: Google Colab CPU
+- Python: 3.12.13
+- Spark: 3.5.8
+- Input size: 72 trip rows
+- Repetitions: 4 per format
+- Query: Trip count and fare aggregation
+- Total fare: 1794.60 SAR
+- Benchmark validation completed successfully.
+- Warm-up and caching settings were not independently verified.
+
+## Observed values
+
+| Format | Median (s) | Minimum (s) | Maximum (s) |
+|---|---:|---:|---:|
+| CSV | 0.293121 | 0.167416 | 0.410976 |
+| Delta v0 | 2.099374 | 1.649475 | 3.241561 |
+
+## Hypothetical cost model
+- Always-on: 1460 TU
+- Scheduled: 185 TU
+- Reduction: 87.33%
+
+## Limits
+The small local benchmark cannot establish
+production scalability, actual cloud costs,
+or guaranteed performance improvements.
+
+Evidence: Day 01 Lab 02 notebook outputs.
