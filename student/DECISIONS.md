@@ -1,6 +1,6 @@
 # Project decisions
 
-**Status: Day 01 documented**
+**Status: All five days documented**
 
 ## Day 01 — Architecture and Bronze
 
@@ -16,9 +16,6 @@
 Evidence: 144 Bronze receipts, 72 unique trips,
 two delivery batches, and seven successful
 Bronze verification checks.
-
-Further decisions will be documented as the
-remaining project stages are completed.
 
 ## Day 02 — Technical decisions
 
