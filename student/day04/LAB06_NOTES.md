@@ -7,7 +7,7 @@
 - Student: Abdullah Bin Mana
 - Run date: 2026-12-03
 - Course source commit: e5d3d6977e9ae159b2df23e6d41625fd1029131f
-- Dataset manifest SHA-256: Not located
+- Dataset manifest SHA-256: 20a7e45bed2980b9394c10e8532da3b9f40f614366bb2df26a88610253e768e3 (from the restored Bronze report).
 - Environment: Google Colab, CPU, Python 3.12.13, Java 17
 - PySpark: 3.5.8
 - Delta Lake: 3.3.3
