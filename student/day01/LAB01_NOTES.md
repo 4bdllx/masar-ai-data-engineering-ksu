@@ -4,7 +4,7 @@
 
 ## Identity
 
-- Student: Shatha Bin Mana
+- Student: Abdullah Bin Mana
 - Run date: 2026-12-03
 - Code commit: e5d3d6977e9ae159b2df23e6d41625fd1029131f
 - Environment: Google Colab CPU
