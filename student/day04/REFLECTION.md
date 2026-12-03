@@ -14,4 +14,4 @@ In Lab 06, seven invalid records were quarantined, 75 rows were approved after r
 
 ## What I corrected after discussion
 
-[Add a correction if needed, keeping your first answer.]
+No correction was needed.
