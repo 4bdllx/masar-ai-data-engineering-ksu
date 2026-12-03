@@ -14,4 +14,4 @@ My Lab 08 results showed 75 trips with a total fare of SAR 1880.60 and three AI 
 
 ## What I corrected after discussion
 
-[Add a correction if needed, keeping your first answer.]
+No further correction was needed after reviewing the model answer.
