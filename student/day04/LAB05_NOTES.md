@@ -4,7 +4,7 @@
 
 ## Run Identity
 
-- Student: Shatha Bin Mana
+- Student: Abdullah Bin Mana
 - Run date: 2026-12-03
 - Course source commit: e5d3d6977e9ae159b2df23e6d41625fd1029131f
 - Dataset manifest SHA-256: Not located
