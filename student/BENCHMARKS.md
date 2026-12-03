@@ -96,3 +96,18 @@ These are measured correctness and operational observations,
 not throughput, latency or scalability benchmarks.
 No performance repetitions or production load tests
 were performed.
+
+## Day 5 - Correctness and Recovery Observations
+
+| Observation | Actual result |
+|---|---|
+| Native recovery checks | 4 of 4 passed |
+| Native serving checks | 16 of 16 passed |
+| Validated data product contracts | 8 |
+| BI fact rows | 75 |
+| Total fare | SAR 1880.60 |
+| Historical feature values | [8, 8, 8] |
+| Future target status | UNOBSERVED |
+
+These are correctness and recovery observations.
+No additional runtime or scalability benchmark is claimed.

@@ -136,3 +136,58 @@ Spark Structured Streaming and Delta Lake.
 - [Governance](GOVERNANCE.md)
 - [Daily reflection](day04/REFLECTION.md)
 - [Execution results](results/day04/)
+
+## Day 5 - Gold, BI and AI Serving
+
+**Status: Completed**
+
+The final serving layer validates eight data product
+contracts across Gold, BI and AI.
+
+The recovery experiment demonstrated that an intentionally
+failed release did not replace the previous successful
+release. A rebuilt release had a new identity and
+equivalent data content.
+
+The BI layer reconciled 75 trips and SAR 1880.60 across
+Dammam, Jeddah and Riyadh.
+
+The AI layer used time-aware historical features and
+preserved unobserved future labels as NULL.
+
+All 20 native recovery and serving checks passed.
+
+### Evidence
+
+- [Lab 07 Notes](day05/LAB07_NOTES.md)
+- [Lab 08 Notes](day05/LAB08_NOTES.md)
+- [Day 5 Reflection](day05/REFLECTION.md)
+- [Executed Notebook](../day05/STUDENT.ipynb)
+- [Governance](GOVERNANCE.md)
+- [Engineering Decisions](DECISIONS.md)
+- [Benchmarks](BENCHMARKS.md)
+
+## Project Outcome
+
+The five-day implementation demonstrates an integrated
+mini-lakehouse for transportation analytics, progressing
+from raw ingestion through typed and deduplicated Silver
+data, reliable Delta transactions, Kafka streaming,
+quality validation and analytical serving.
+
+The implementation uses synthetic course data in a
+local Google Colab environment. It demonstrates
+engineering correctness rather than production-scale
+performance or trained-model accuracy.
+
+## Course Attribution
+
+Developed as part of **Modern Data Engineering for AI
+Systems (SDA-DSC-214)**, using course materials by
+**Meaad Al-Marri**.
+
+[SDAIA Academy](https://github.com/SDAIAAcademy)
+
+[Original Course Repository](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu)
+
+#SDAIAAcademy

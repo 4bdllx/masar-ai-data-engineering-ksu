@@ -52,3 +52,14 @@ remaining project stages are completed.
 - Revalidate a new clean candidate before approval.
 - Preserve trusted Silver data during quality experiments.
 - Separate implemented controls from proposed governance.
+
+## Day 5 - Serving and Release Decisions
+
+- Preserve the last successful release when a candidate fails.
+- Rebuild failed releases with a new release identity.
+- Validate schemas, keys and business totals before serving.
+- Aggregate event records before joining to trip-level facts.
+- Define the grain of each data product explicitly.
+- Restrict AI features to information available at the cutoff.
+- Represent unobserved future labels as NULL, not zero.
+- Separate data readiness from model training and evaluation.
