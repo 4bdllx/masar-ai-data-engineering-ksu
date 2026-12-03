@@ -1,6 +1,6 @@
 # Benchmark evidence
 
-**Status: Day 01 documented**
+**Status: All five days documented**
 
 ## Measurement contract
 - Environment: Google Colab CPU
