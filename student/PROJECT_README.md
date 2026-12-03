@@ -1,6 +1,6 @@
 # Masar — Modern Data Engineering for AI Systems
 
-**Student:** Shatha Bin Mana
+**Student:** Abdullah Bin Mana
 
 **Course:** Modern Data Engineering for AI Systems
 (SDA-DSC-214)
