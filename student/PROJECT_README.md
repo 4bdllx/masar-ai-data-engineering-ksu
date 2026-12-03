@@ -106,3 +106,33 @@ compaction, RESTORE and VACUUM dry-run validation.
 - [Daily Reflection](day03/REFLECTION.md)
 
 The validated Silver layer is ready for Day 04.
+
+## Day 4 — Streaming, Quality and Governance
+
+**Status: Completed**
+
+Implemented and validated native Kafka ingestion with
+Spark Structured Streaming and Delta Lake.
+
+### Key Results
+
+- Restored 1,066 files from the Day 3 handoff.
+- Processed 219 transport deliveries.
+- Retained 217 distinct business events.
+- Verified checkpoint restart and replay handling.
+- Passed all 13 native streaming checks.
+- Rejected an invalid 82-row candidate.
+- Quarantined seven defective records with reason codes.
+- Approved 75 rows after independent revalidation.
+- Passed all nine native quality checks.
+- Preserved the original trusted Silver dataset.
+- Documented governance and operational monitoring.
+
+### Evidence
+
+- [Executed notebook](../day04/STUDENT.ipynb)
+- [Lab 05 notes](day04/LAB05_NOTES.md)
+- [Lab 06 notes](day04/LAB06_NOTES.md)
+- [Governance](GOVERNANCE.md)
+- [Daily reflection](day04/REFLECTION.md)
+- [Execution results](results/day04/)

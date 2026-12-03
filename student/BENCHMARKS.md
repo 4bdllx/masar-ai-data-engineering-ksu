@@ -68,3 +68,31 @@ was measured during Day 03.
 
 Evidence: day03/LAB04_NOTES.md and
 outputs/day03_metrics.json.
+
+## Day 4 — Operational Observations
+
+Environment: Google Colab CPU, local Kafka, Spark and Delta.
+
+| Measurement | Observed result |
+|---|---:|
+| Base transport rows | 216 |
+| Restart transport rows | 216 |
+| Replay transport rows | 218 |
+| Final transport rows | 219 |
+| Final unique business events | 217 |
+| Mixed quality candidate | 82 |
+| Quarantined rows | 7 |
+| Approved rows | 75 |
+| Streaming checks passed | 13/13 |
+| Quality checks passed | 9/9 |
+
+The replay added two transport deliveries without adding
+new business events. One late event was retained.
+
+The mixed candidate had a quarantine rate of 8.54%.
+The clean candidate was approved after revalidation.
+
+These are measured correctness and operational observations,
+not throughput, latency or scalability benchmarks.
+No performance repetitions or production load tests
+were performed.

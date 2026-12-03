@@ -40,3 +40,15 @@ remaining project stages are completed.
 - Test schema evolution and recovery on isolated copies.
 - Use VACUUM dry runs before destructive maintenance.
 - Preserve the trusted Silver table for downstream processing.
+
+## Day 4 — Streaming, Quality and Governance
+
+- Separate transport identity from business-event identity.
+- Reuse the same checkpoint for valid streaming restarts.
+- Preserve late events when they represent new observations.
+- Reject conflicting business-event payloads.
+- Block failed quality candidates from promotion.
+- Quarantine invalid records with explicit reason codes.
+- Revalidate a new clean candidate before approval.
+- Preserve trusted Silver data during quality experiments.
+- Separate implemented controls from proposed governance.
