@@ -72,3 +72,37 @@ demonstrated continuity between daily sessions.
 - [Day 02 Notebook](../day02/STUDENT.ipynb)
 
 **Day 02 implementation: Completed.**
+
+## Day 03 - Delta Reliability and Corrections
+
+**Status: Completed**
+
+Day 03 extended the Silver layer with reliable
+revision-aware corrections, transaction validation,
+schema management and recovery procedures.
+
+### Results
+
+- Successfully restored the Day 02 project.
+- Corrected trip SYN_T0001 to SAR 23.00.
+- Preserved all 75 unique business trips.
+- Prevented duplicate correction during replay.
+- Rejected stale and conflicting changes as appropriate.
+- Verified atomic rejection of an invalid batch.
+- Recovered a deleted trip using Delta RESTORE.
+- Preserved trusted Silver data.
+- Passed all 13 validation checks.
+
+### Technical approach
+
+Delta Lake MERGE, schema enforcement, controlled
+schema evolution, transaction history, time travel,
+compaction, RESTORE and VACUUM dry-run validation.
+
+### Evidence
+
+- [Day 03 Notebook](../day03/STUDENT.ipynb)
+- [Lab 04 Notes](day03/LAB04_NOTES.md)
+- [Daily Reflection](day03/REFLECTION.md)
+
+The validated Silver layer is ready for Day 04.

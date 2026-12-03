@@ -44,3 +44,27 @@ Evidence: Day 01 Lab 02 notebook outputs.
 The replay preserved business counts and fare totals.
 These are correctness observations, not performance
 benchmarks or cloud-cost measurements.
+
+## Day 03 - Reliability and recovery validation
+
+These observations measure correctness, not performance.
+
+| Scenario | Observed result |
+|---|---|
+| Approved fare correction | SAR 23.00 |
+| Silver business rows | 75 |
+| Transaction validation | 6 of 6 passed |
+| Maintenance validation | 7 of 7 passed |
+| Recovery before deletion | 75 rows |
+| Recovery after deletion | 74 rows |
+| Recovery after restoration | 75 rows |
+| VACUUM files deleted | 0 |
+
+The recovery business digest matched before deletion
+and after restoration.
+
+No performance improvement or cloud-cost saving
+was measured during Day 03.
+
+Evidence: day03/LAB04_NOTES.md and
+outputs/day03_metrics.json.

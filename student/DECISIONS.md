@@ -28,3 +28,15 @@ remaining project stages are completed.
 - Accept valid late arrivals without duplication.
 - Validate incremental behavior using native dbt.
 - Maintain one business row per trip in Silver.
+
+## Day 03 - Delta reliability decisions
+
+- Use trip_id as the unique business key.
+- Apply newer approved source revisions only.
+- Treat identical revisions as safe replays.
+- Reject conflicting revisions.
+- Preserve Delta transaction history for auditing.
+- Separate source revision from Delta table version.
+- Test schema evolution and recovery on isolated copies.
+- Use VACUUM dry runs before destructive maintenance.
+- Preserve the trusted Silver table for downstream processing.
