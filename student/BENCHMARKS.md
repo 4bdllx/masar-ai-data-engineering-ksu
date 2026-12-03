@@ -31,3 +31,16 @@ production scalability, actual cloud costs,
 or guaranteed performance improvements.
 
 Evidence: Day 01 Lab 02 notebook outputs.
+
+## Day 02 — Correctness validation
+
+| Phase | Trips | Total fare (SAR) |
+|---|---:|---:|
+| Base | 72 | 1794.60 |
+| Rerun | 72 | 1794.60 |
+| Late | 75 | 1875.60 |
+| Late replay | 75 | 1875.60 |
+
+The replay preserved business counts and fare totals.
+These are correctness observations, not performance
+benchmarks or cloud-cost measurements.

@@ -19,3 +19,12 @@ Bronze verification checks.
 
 Further decisions will be documented as the
 remaining project stages are completed.
+
+## Day 02 — Technical decisions
+
+- Apply explicit data types in staging.
+- Preserve raw receipt history in Bronze.
+- Use trip_id as the unique Silver business key.
+- Accept valid late arrivals without duplication.
+- Validate incremental behavior using native dbt.
+- Maintain one business row per trip in Silver.

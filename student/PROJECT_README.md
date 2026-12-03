@@ -49,3 +49,26 @@ as part of SDAIA Academy training.
 https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu
 
 #SDAIAAcademy
+
+## Day 02 — Silver, ELT and dbt
+
+Day 2 successfully transformed Bronze receipts into
+typed staging tables and deduplicated Silver records.
+
+The incremental pipeline processed three late trips
+and produced 75 unique trips with a total fare of
+SAR 1875.60. Replaying the same delivery preserved
+these results.
+
+Native dbt validation completed four phases without
+errors and documented six models and three sources.
+
+The successful Day 1 handoff restoration also
+demonstrated continuity between daily sessions.
+
+### Evidence
+- [Lab 03 Notes](day02/LAB03_NOTES.md)
+- [Day 02 Reflection](day02/REFLECTION.md)
+- [Day 02 Notebook](../day02/STUDENT.ipynb)
+
+**Day 02 implementation: Completed.**
