@@ -14,4 +14,4 @@ Lab 04A showed a corrected fare of SAR 23.00 for trip SYN_T0001, with 75 trips a
 
 ## What I corrected after discussion
 
-[Add a correction if needed, keeping your first answer.]
+No correction was needed.
